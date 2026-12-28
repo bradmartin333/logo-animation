@@ -1,0 +1,6 @@
+disk = "#EFE8D8"  # inside the ring
+ink = "#000000"  # the ring and the drawn outline
+sphere = "#173112"  # the sphere (the darker of the two)
+cone = "#111f3b"  # the cone
+sphere_point = "#0b9714"  # the point drawing the circle
+cone_point = "#1c2b7d"  # the point the triangle is drawn from

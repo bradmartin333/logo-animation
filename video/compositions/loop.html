@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #figure { display: block; width: 100%; height: 100%; }
+    #figure path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #figure .edge { stroke: var(--sphere); stroke-width: 4; }
+    #figure .edge.of-cone { stroke: var(--cone); }
+    #figure .line { stroke: var(--sphere); stroke-width: 4; }
+    #figure .line.of-cone { stroke: var(--cone); }
+    #figure .sphere-surface { fill: var(--sphere); fill-opacity: 0.8; }
+    #figure .cone-surface { fill: var(--cone); fill-opacity: 0.78; }
+    #figure path.disk { fill: var(--disk); }
+    /* a faint body, so the wireframe stands out from the disk */
+    #figure path.sphere-tint { fill: var(--sphere); fill-opacity: 0.18; }
+    #figure path.cone-tint { fill: var(--cone); fill-opacity: 0.18; }
+    #figure .stroke, #figure .ring { stroke: var(--ink); stroke-width: 6; }
+    #figure .sphere-point { fill: var(--sphere_point); }
+    #figure .cone-point { fill: var(--cone_point); }
+  </style>
+  <div id="root" data-composition-id="loop" data-width="800" data-height="800">
+    <svg id="figure" viewBox="15 92 1876 1876">
+      <defs>
+        <clipPath id="clip-new"><path data-k="wipe-new" /></clipPath>
+        <clipPath id="clip-old"><path data-k="wipe-old" /></clipPath>
+      </defs>
+      <path data-k="disk" class="disk" />
+      <path data-k="ring-far" class="ring" />
+      <!-- Each layer is clipped on an outer group, so scaling the model never moves the wipe. -->
+      <g data-k="model" opacity="0">
+        <g data-k="fills">
+          <g transform="translate(953,1030) scale(0.9) translate(-953,-1030)">
+          <g class="solid">
+            <!-- the base lies under the see-through cone, so it shows when tilted -->
+            <g clip-path="url(#clip-cone)"><path data-k="cone-base" class="cone-surface" /></g>
+            <path data-k="cone-shape" class="cone-surface" />
+            <path data-k="sphere-shape" class="sphere-surface" />
+          </g>
+          </g>
+        </g>
+        <g data-k="wire">
+        <g transform="translate(953,1030) scale(0.9) translate(-953,-1030)">
+        <g class="solid">
+          <path data-k="cone-tint" class="cone-tint" />
+          <path data-k="sphere-tint" class="sphere-tint" />
+          <path data-k="ghost" class="edge" />
+          <clipPath id="clip-sphere"><path data-k="sphere-clip" /></clipPath>
+          <clipPath id="clip-cone"><path data-k="cone-clip" /></clipPath>
+          <g clip-path="url(#clip-sphere)"><path data-k="sphere-lines" class="line" /></g>
+          <g clip-path="url(#clip-cone)"><path data-k="cone-lines" class="line of-cone" /></g>
+          <path data-k="sphere-edge" class="edge" />
+          <path data-k="cone-edge" class="edge of-cone" />
+        </g>
+        </g>
+        </g>
+      </g>
+      <g data-k="strokes">
+        <g transform="translate(953,1030) scale(0.9) translate(-953,-1030)">
+        <path data-k="triangle" class="stroke" />
+        <path data-k="arc" class="stroke" />
+        <circle data-k="dot" r="22" class="cone-point" opacity="0" />
+        </g>
+      </g>
+      <g transform="translate(953,1030) scale(0.9) translate(-953,-1030)">
+        <circle data-k="pen-tip" r="22" class="sphere-point" opacity="0" />
+      </g>
+      <path data-k="ring-near" class="ring" />
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const svg = document.querySelector('#figure');
+      const tl = gsap.timeline({ paused: true });
+      const render = () => LogoDraw.draw(svg, LogoState.stateAt(tl.time()), tl.time());
+      tl.to({ t: 0 }, { t: 1, duration: 10, ease: 'none', onUpdate: render }, 0);
+      render();
+      window.__timelines['loop'] = tl;
+    })();
+  </script>
+</template>
